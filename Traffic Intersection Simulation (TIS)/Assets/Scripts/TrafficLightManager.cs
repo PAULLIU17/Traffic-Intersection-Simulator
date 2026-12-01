@@ -33,6 +33,19 @@ public class TrafficLightManager : MonoBehaviour
 
     }
 
+    public string ReturnStartingRoad()
+    {
+        switch (startingRoad)
+        {
+            case 0:
+                return "NW-SE Road";
+            case 1:
+                return "NE-SW Road";
+            default:
+                return "";
+        }
+    }
+
     //0 = NW-SE Road; 1 = NE-SW Road
     void UpdateTrafficLights(int road)
     {

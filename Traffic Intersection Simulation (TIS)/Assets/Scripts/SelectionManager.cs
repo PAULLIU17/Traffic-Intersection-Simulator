@@ -7,6 +7,8 @@ public class SelectionManager : MonoBehaviour
     [SerializeField] private GameObject selectionPanel;
 
     [SerializeField] private SpawnManager spawnManager;
+    [SerializeField] private GameManager gameManager;
+    [SerializeField] private LogicManager logicManager;
 
     private List<GameObject> listOfSelectedCars;
     private bool wasSubmitButtonPressed;
@@ -57,6 +59,11 @@ public class SelectionManager : MonoBehaviour
         return wasSubmitButtonPressed;
     }
 
+    public List<GameObject> ReturnCarList()
+    {
+        return listOfSelectedCars;
+    }
+
     // Will be called after "Submit" Button is pressed
     // Checks to make sure player has chosen all cars
     // Runs the game after player submits their choices
@@ -76,10 +83,19 @@ public class SelectionManager : MonoBehaviour
     // Cars leave in order designated by the Player
     IEnumerator GoThroughCarQueue()
     {
-        while(listOfSelectedCars.Count > 0)
+        List<GameObject> correctList = logicManager.GetCorrectList();
+
+        while (listOfSelectedCars.Count > 0)
         {
             listOfSelectedCars[0].gameObject.GetComponent<CarController>().AllowToMove();
+
+            // Check with List from LogicManager
+            if (listOfSelectedCars[0] == correctList[0])
+                gameManager.UpdateScore();
+
             listOfSelectedCars.Remove(listOfSelectedCars[0]);
+            correctList.Remove(correctList[0]);
+
             yield return new WaitForSeconds(3);
         }
     }

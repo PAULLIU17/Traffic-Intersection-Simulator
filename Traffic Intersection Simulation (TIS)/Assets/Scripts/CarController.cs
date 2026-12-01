@@ -68,6 +68,11 @@ public class CarController : MonoBehaviour
         }
     }
 
+    public int ReturnExitDirection()
+    {
+        return exitDirection;
+    }
+
     // Allows GameObject to move
     // Called by SelectionManager
     public void AllowToMove()
