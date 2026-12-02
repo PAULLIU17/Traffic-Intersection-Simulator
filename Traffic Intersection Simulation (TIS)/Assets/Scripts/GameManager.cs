@@ -1,3 +1,4 @@
+using NUnit.Framework;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -16,10 +17,13 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI timeRemainingText;
 
     [SerializeField] private SelectionManager selectionManager;
+    [SerializeField] private SpawnManager spawnManager;
 
     private int score;
     private float currentTime;
     private bool isGameStarted;
+    private int maxScore;
+    private int maxTime;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -39,8 +43,10 @@ public class GameManager : MonoBehaviour
         isGameStarted = true;
         titleScreen.gameObject.SetActive(false);
         gameScreen.gameObject.SetActive(true);
+        
         SetScore();
-        SetTime(time);
+        
+        maxTime = SetTime(time);
     }
 
     // Sets score to 0
@@ -61,10 +67,11 @@ public class GameManager : MonoBehaviour
     // Easy = 120 seconds
     // Medium = 90 seconds
     // Hard = 60 seconds
-    void SetTime(int timeToAdd)
+    int SetTime(int timeToAdd)
     {
         currentTime = timeToAdd;
         timerText.text = "Time: " + currentTime.ToString();
+        return timeToAdd;
     }
 
     // Updates time
@@ -89,8 +96,9 @@ public class GameManager : MonoBehaviour
     // Sets game status to gameover and shows gameOverScreen
     public void GameOver()
     {
-        finalScoreText.text = "Final Score: " + score.ToString();
-        timeRemainingText.text = "Time Remaining: " + Mathf.CeilToInt(currentTime).ToString();
+        maxScore = spawnManager.ReturnNumOfCarsSpawned();
+        finalScoreText.text = "Final Score: " + score.ToString() + "/" + maxScore.ToString();
+        timeRemainingText.text = "Time Remaining: " + Mathf.CeilToInt(currentTime).ToString() + "/" + maxTime.ToString();
         gameScreen.gameObject.SetActive(false);
         gameOverScreen.gameObject.SetActive(true);
     }

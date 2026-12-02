@@ -19,12 +19,6 @@ public class SelectionManager : MonoBehaviour
         listOfSelectedCars = new List<GameObject>();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
-
     // Updates the choices in the Selection Panel
     public void UpdateSelectionPanel()
     {
@@ -57,11 +51,6 @@ public class SelectionManager : MonoBehaviour
     public bool ReturnSubmitButtonState()
     {
         return wasSubmitButtonPressed;
-    }
-
-    public List<GameObject> ReturnCarList()
-    {
-        return listOfSelectedCars;
     }
 
     // Will be called after "Submit" Button is pressed

@@ -19,6 +19,7 @@ public class LogicManager : MonoBehaviour
         GameObject.FindGameObjectsWithTag("Car", listOfCars);
 
         // "NW-SE Road" or "NE-SW Road"
+        // Splits cars into two halves (one for first half and other for second half)
         string startingRoad = trafficLightManager.ReturnStartingRoad();
         foreach(GameObject car in listOfCars)
         {
@@ -32,34 +33,73 @@ public class LogicManager : MonoBehaviour
             }
         }
 
-        // Sort firstHalf and secondHalf by names then exitDirection
-        // Name Sorting by "XX Inner" >>> "XX Outer"
-        // exitDirection sorting by 2 (turn right) >>> 1 (go straight) >>> 0 (turn left)
+        // Sort firstHalf
+
         firstHalf.Sort((a, b) => (a.name.Substring(3, 5).CompareTo(b.name.Substring(3,5))));
-        for(int i = 0; i < firstHalf.Count-1; i++)
+        for(int a = 0; a < listOfCars.Count; a++)
         {
-            // If both are inner cars or both are outer cars
-            if(firstHalf[i].name.Substring(3, 5) == firstHalf[i + 1].name.Substring(3, 5))
-            {   
-                // Sort by exitDirection in descending order if possible
-                if (firstHalf[i].GetComponent<CarController>().ReturnExitDirection() < firstHalf[i + 1].GetComponent<CarController>().ReturnExitDirection())
+            for (int i = 0; i < firstHalf.Count - 1; i++)
+            {
+                // Inner Inner | Outer Outer
+                if (firstHalf[i].name.Substring(3, 5) == firstHalf[i + 1].name.Substring(3, 5))
                 {
-                    (firstHalf[i], firstHalf[i + 1]) = (firstHalf[i + 1], firstHalf[i]);
+                    // Makes sure NW and NE comes before SE and SW respectively
+                    if (firstHalf[i].name.CompareTo(firstHalf[i + 1].name) > 0)
+                    {
+                        (firstHalf[i], firstHalf[i + 1]) = (firstHalf[i + 1], firstHalf[i]);
+                    }
+
+                    // Sort by exitDirection in descending order if possible (2 >>> 1 >>> 0)
+                    if (firstHalf[i].GetComponent<CarController>().ReturnExitDirection() < firstHalf[i + 1].GetComponent<CarController>().ReturnExitDirection())
+                    {
+                        (firstHalf[i], firstHalf[i + 1]) = (firstHalf[i + 1], firstHalf[i]);
+                    }
                 }
-                // Else sort by name NW >>> SE and NE >>> SW
-                else if (firstHalf[i].name.CompareTo(firstHalf[i+1].name) > 0)
+
+                // Inner Outer
+                else
                 {
-                    (firstHalf[i], firstHalf[i + 1]) = (firstHalf[i + 1], firstHalf[i]);
+                    // Sort by exitDirection in descending order if possible (2 >>> 1 >>> 0) and makes sure inner goes before outer (ie SW Inner will not swap with SW Outer)
+                    if (firstHalf[i].GetComponent<CarController>().ReturnExitDirection() < firstHalf[i + 1].GetComponent<CarController>().ReturnExitDirection() && firstHalf[i].name.Substring(0, 2).CompareTo(firstHalf[i + 1].name.Substring(0, 2)) != 0)
+                    {
+                        (firstHalf[i], firstHalf[i + 1]) = (firstHalf[i + 1], firstHalf[i]);
+                    }
                 }
             }
         }
 
+        // Sort secondHalf
+
         secondHalf.Sort((a, b) => (a.name.Substring(3, 5).CompareTo(b.name.Substring(3, 5))));
-        for (int i = 0; i < secondHalf.Count-1; i++)
+        for (int a = 0; a < listOfCars.Count; a++)
         {
-            if (secondHalf[i].GetComponent<CarController>().ReturnExitDirection() < secondHalf[i + 1].GetComponent<CarController>().ReturnExitDirection() && secondHalf[i].name.Substring(3, 5) == secondHalf[i + 1].name.Substring(3, 5))
+            for (int i = 0; i < secondHalf.Count - 1; i++)
             {
-                (secondHalf[i], secondHalf[i + 1]) = (secondHalf[i + 1], secondHalf[i]);
+                // Inner Inner | Outer Outer
+                if (secondHalf[i].name.Substring(3, 5) == secondHalf[i + 1].name.Substring(3, 5))
+                {
+                    // Makes sure NW and NE comes before SE and SW respectively
+                    if (secondHalf[i].name.CompareTo(secondHalf[i + 1].name) > 0)
+                    {
+                        (secondHalf[i], secondHalf[i + 1]) = (secondHalf[i + 1], secondHalf[i]);
+                    }
+
+                    // Sort by exitDirection in descending order if possible (2 >>> 1 >>> 0)
+                    if (secondHalf[i].GetComponent<CarController>().ReturnExitDirection() < secondHalf[i + 1].GetComponent<CarController>().ReturnExitDirection())
+                    {
+                        (secondHalf[i], secondHalf[i + 1]) = (secondHalf[i + 1], secondHalf[i]);
+                    }
+                }
+
+                // Inner Outer
+                else
+                {
+                    // Sort by exitDirection in descending order if possible (2 >>> 1 >>> 0) and makes sure inner goes before outer (ie SW Inner will not swap with SW Outer)
+                    if (secondHalf[i].GetComponent<CarController>().ReturnExitDirection() < secondHalf[i + 1].GetComponent<CarController>().ReturnExitDirection() && secondHalf[i].name.Substring(0, 2).CompareTo(secondHalf[i + 1].name.Substring(0, 2)) != 0)
+                    {
+                        (secondHalf[i], secondHalf[i + 1]) = (secondHalf[i + 1], secondHalf[i]);
+                    }
+                }
             }
         }
 
