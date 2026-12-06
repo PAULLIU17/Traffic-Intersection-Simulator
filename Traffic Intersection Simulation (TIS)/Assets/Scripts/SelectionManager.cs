@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -11,6 +12,7 @@ public class SelectionManager : MonoBehaviour
     [SerializeField] private LogicManager logicManager;
 
     private List<GameObject> listOfSelectedCars;
+    private int numOfSelectedCars;
     private bool wasSubmitButtonPressed;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -20,30 +22,52 @@ public class SelectionManager : MonoBehaviour
     }
 
     // Updates the choices in the Selection Panel
-    public void UpdateSelectionPanel()
+    public void UpdateSelectionPanel(string type)
     {
-        for(int i = 0; i < listOfSelectedCars.Count; i++)
+        switch(type)
         {
-            selectionPanel.transform.GetChild(i).GetComponent<TMPro.TextMeshProUGUI>().text = i+1 + ". " + listOfSelectedCars[i].name;
+            case "display":
+                for (int i = 0; i < listOfSelectedCars.Count; i++)
+                {
+                    selectionPanel.transform.GetChild(i).GetComponent<TMPro.TextMeshProUGUI>().text = i + 1 + ". " + listOfSelectedCars[i].name;
+                }
+                break;
+            case "clear":
+                for (int i = 0; i < listOfSelectedCars.Count; i++)
+                {
+                    selectionPanel.transform.GetChild(i).GetComponent<TMPro.TextMeshProUGUI>().text = i + 1 + ".";
+                }
+                break;
+            default:
+                break;
         }
+
     }
 
     // Adds car to list (selects)
     // Or removes car from list if car already exists (unselects)
     public void AddCar(GameObject selectedCar)
     {
-        // If list does not contain car, then add
-        if(!listOfSelectedCars.Contains(selectedCar))
+        // If list contain car, then remove it
+        if(listOfSelectedCars.Contains(selectedCar))
+        {
+            listOfSelectedCars.Remove(selectedCar);
+            selectionPanel.transform.GetChild(listOfSelectedCars.Count).GetComponent<TMPro.TextMeshProUGUI>().text = listOfSelectedCars.Count + 1 + ".";
+        }
+        // Else, add car to list
+        else
         {
             listOfSelectedCars.Add(selectedCar);
         }
-        // Else, remove car from list
-        else
-        {
-            listOfSelectedCars.Remove(selectedCar);
-        }
 
-        UpdateSelectionPanel();
+        UpdateSelectionPanel("display");
+    }
+
+    // Callled by "Clear All" button on Selection Panel in Canvas
+    public void ClearSelection()
+    {
+        UpdateSelectionPanel("clear");
+        listOfSelectedCars.Clear();
     }
 
     // Return wasSubmitButtonPressed
@@ -62,7 +86,6 @@ public class SelectionManager : MonoBehaviour
         if(listOfSelectedCars.Count == spawnManager.ReturnNumOfCarsSpawned())
         {
             wasSubmitButtonPressed = true;
-            //selectionPanel.gameObject.SetActive(false);
             spawnManager.DeleteAllArrows();
             StartCoroutine(GoThroughCarQueue());
         }
