@@ -22,10 +22,16 @@ public class SelectionManager : MonoBehaviour
     }
 
     // Updates the choices in the Selection Panel
+    // remove  = an element was removed and the last element before the removal must be updated post-removal
+    // display = updates all elements
+    // clear   = clears all emenets
     public void UpdateSelectionPanel(string type)
     {
         switch(type)
         {
+            case "remove":
+                selectionPanel.transform.GetChild(listOfSelectedCars.Count).GetComponent<TMPro.TextMeshProUGUI>().text = listOfSelectedCars.Count + 1 + ".";
+                break;
             case "display":
                 for (int i = 0; i < listOfSelectedCars.Count; i++)
                 {
@@ -52,7 +58,7 @@ public class SelectionManager : MonoBehaviour
         if(listOfSelectedCars.Contains(selectedCar))
         {
             listOfSelectedCars.Remove(selectedCar);
-            selectionPanel.transform.GetChild(listOfSelectedCars.Count).GetComponent<TMPro.TextMeshProUGUI>().text = listOfSelectedCars.Count + 1 + ".";
+            UpdateSelectionPanel("remove");
         }
         // Else, add car to list
         else
