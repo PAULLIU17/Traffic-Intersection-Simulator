@@ -4786,7 +4786,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &821010410
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6728,17 +6728,19 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: '1. When the game starts, you will see spheres on either side of the road.
-    These are meant to be the stand-in for traffic lights. Left is for the left diagonal
-    road and right is for the right diagonal oad.
+    These are the 3D traffic lights. Left is for the left diagonal road (North West
+    to South East) and right is for the right diagonal road (North East to South
+    West).
 
-    2. The arrows hanging overhead
-    indicate the direction the cars will turn.
+    2. The arrows hanging overhead indicate the direction that specific
+    cars will turn. Be mindful of the car''s position.
 
-    3. On the left is the Score and
-    Time.
+    3. On the left is the
+    Score that will increase for each correct answer and Time which will count down
+    until 0.
 
-    4. On the right is a panel displaying the current order you have selected
-    so far. Click "Submit" when you are finished.'
+    4. On the right is a panel displaying the current order you have
+    selected so far. Click "Submit" when you are finished.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -6765,8 +6767,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 28
-  m_fontSizeBase: 28
+  m_fontSize: 24
+  m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -8132,7 +8134,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: RESTART
+  m_text: Return to Title Screen
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -8159,8 +8161,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 18
+  m_fontSizeBase: 18
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -8620,7 +8622,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1644703889
 RectTransform:
   m_ObjectHideFlags: 0
