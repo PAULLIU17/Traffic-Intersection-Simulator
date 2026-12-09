@@ -24,7 +24,7 @@ public class SelectionManager : MonoBehaviour
     // Updates the choices in the Selection Panel
     // remove  = an element was removed and the last element before the removal must be updated post-removal
     // display = updates all elements
-    // clear   = clears all emenets
+    // clear   = clears all elements
     public void UpdateSelectionPanel(string type)
     {
         switch(type)
