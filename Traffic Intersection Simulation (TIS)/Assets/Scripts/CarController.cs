@@ -102,12 +102,10 @@ public class CarController : MonoBehaviour
             switch (exitDirection)
             {
                 case 0:
-                    //rb.rotation = Quaternion.RotateTowards(rb.rotation, Quaternion.Euler(0, rb.rotation.y - 90.0f, 0), 90.0f * Time.deltaTime);
                     rb.rotation *= Quaternion.Euler(0, -90, 0);
                     hasTurned = true;
                     break;
                 case 2:
-                    //rb.rotation = Quaternion.RotateTowards(rb.rotation, Quaternion.Euler(0, rb.rotation.y + 90.0f, 0), 90.0f * Time.deltaTime);
                     rb.rotation *= Quaternion.Euler(0, 90, 0);
                     hasTurned = true;
                     break;
